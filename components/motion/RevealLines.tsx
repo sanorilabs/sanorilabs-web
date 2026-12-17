@@ -14,6 +14,7 @@ import {
 
 interface RevealLinesProps {
   as?: "h1" | "h2";
+  id?: string;
   className?: string;
   children: ReactNode;
 }
@@ -25,6 +26,7 @@ interface RevealLinesProps {
  */
 export function RevealLines({
   as: Tag = "h2",
+  id,
   className,
   children,
 }: RevealLinesProps) {
@@ -65,7 +67,7 @@ export function RevealLines({
   }, []);
 
   return (
-    <Tag ref={ref} className={className}>
+    <Tag ref={ref} id={id} className={className}>
       {children}
     </Tag>
   );

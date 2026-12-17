@@ -1,25 +1,28 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { projects } from "@/content/projects";
+import { hasSite, projects } from "@/content/projects";
 import type { Lang } from "@/content/types";
 import { coverAlt } from "@/lib/projects";
 
+/** Solo las portadas con capturas reales: las de proyectos con sitio. */
+const fanProjects = projects.filter(hasSite);
+
 /**
- * Las cuatro portadas apiladas en abanico, a la derecha del hero. Al pasar
+ * Las portadas apiladas en abanico, a la derecha del hero. Al pasar
  * el ratón se separan un poco (CSS en globals.css, .hero-fan). Solo existe
  * en escritorio: en celular no se muestra ni se descargan sus imágenes.
  */
 export function HeroFan({ lang }: { lang: Lang }) {
   return (
     <div className="hero-fan">
-      {projects.map((project, index) => (
+      {fanProjects.map((project, index) => (
         <div
           key={project.slug}
           className="hero-fan-card"
           style={
             {
               "--i": index,
-              zIndex: projects.length - index,
+              zIndex: fanProjects.length - index,
             } as CSSProperties
           }
         >

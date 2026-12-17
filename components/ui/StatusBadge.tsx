@@ -5,6 +5,7 @@ import type { Lang, StatusKey } from "@/content/types";
 const dotColor: Record<StatusKey, string> = {
   production: "text-status-green",
   validating: "text-cobalt",
+  development: "text-cobalt",
   delivered: "text-muted",
   preparing: "text-muted",
 };

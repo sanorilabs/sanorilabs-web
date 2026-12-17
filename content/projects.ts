@@ -12,8 +12,8 @@ import type { StatusKey } from "./types";
 
 /** Negocios propios. */
 export type ExpSlug = "casora" | "nola";
-/** Sitios para clientes. */
-export type CliSlug = "pl-grupo-comercial" | "permil";
+/** Proyectos para clientes. */
+export type CliSlug = "pl-grupo-comercial" | "permil" | "cerro-gordo";
 export type Slug = ExpSlug | CliSlug;
 
 interface BaseMeta {
@@ -38,7 +38,11 @@ interface BaseMeta {
   cover: string;
   /** Imagen para compartir (1200×630). La genera el mismo script. */
   og: string;
-  /** El primero es el sitio del proyecto. Sin label = "Ver sitio". */
+  /**
+   * El primero es el sitio del proyecto. Sin label = "Ver sitio".
+   * Vacío = todavía no hay sitio que enseñar: la portada es su casilla
+   * (scripts/generate-covers.mjs la dibuja) y no sale en el abanico del hero.
+   */
   links: { label?: string; href: string }[];
 }
 
@@ -131,7 +135,30 @@ export const projects: ProjectMeta[] = [
     og: "/projects/og/permil.jpg",
     links: [{ href: "https://permil.com.mx" }],
   },
+  {
+    slug: "cerro-gordo",
+    type: "cli",
+    code: "CLI-03",
+    tileLabel: "Cerro Gordo",
+    name: "Cerro Gordo",
+    status: "development",
+    brand: {
+      // Provisional: todavía no tiene marca. Cobalto de Sanori Labs hasta
+      // que tenga su propio color; el "logo" es una casilla con "CG".
+      color: "#1F3DFF",
+      logo: "/projects/logos/cerro-gordo.png",
+      logoRatio: 1,
+    },
+    cover: "/projects/cerro-gordo.webp",
+    og: "/projects/og/cerro-gordo.jpg",
+    links: [],
+  },
 ];
+
+/** true si el proyecto tiene sitio publicado (y portada con capturas). */
+export function hasSite(project: ProjectMeta): boolean {
+  return project.links.length > 0;
+}
 
 export function getProject(slug: string): ProjectMeta | undefined {
   return projects.find((project) => project.slug === slug);

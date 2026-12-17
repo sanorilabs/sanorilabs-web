@@ -2,7 +2,12 @@ import type { CliSlug, ExpSlug, Slug } from "./projects";
 
 export type Lang = "es" | "en";
 
-export type StatusKey = "production" | "validating" | "delivered" | "preparing";
+export type StatusKey =
+  | "production"
+  | "validating"
+  | "development"
+  | "delivered"
+  | "preparing";
 
 /** Texto con partes resaltadas en cobalto: "normal" o { hl: "resaltado" }. */
 export type Rich = (string | { hl: string })[];
@@ -27,18 +32,38 @@ export interface ProjectText {
   specs: Spec[];
 }
 
-/** Texto de un caso de estudio (CLI). */
-export interface CaseText {
+interface CaseBase {
   /** Giro del cliente. */
   kind: string;
   /** Resumen de una línea. Opcional. */
   summary?: string;
+  result: string;
+  stack: string;
+}
+
+/** Texto de un caso de estudio terminado (CLI). */
+export interface DeliveredCase extends CaseBase {
   client: string;
   challenge: string;
   /** "Qué hice", paso por paso. */
   steps: string[];
-  result: string;
-  stack: string;
+}
+
+/**
+ * Texto de un proyecto de cliente en curso (CLI). Lleva bloques libres en
+ * lugar de reto y pasos; `result` dice cuándo estará el caso completo.
+ */
+export interface OngoingCase extends CaseBase {
+  summary: string;
+  blocks: Block[];
+  /** Mes en que arrancó. */
+  since: string;
+}
+
+export type CaseText = DeliveredCase | OngoingCase;
+
+export function isOngoingCase(text: CaseText): text is OngoingCase {
+  return !("steps" in text);
 }
 
 export interface Content {
@@ -75,6 +100,8 @@ export interface Content {
     viewAsWheel: string;
     /** Texto alternativo de una portada. {name} es el nombre del proyecto. */
     coverAlt: string;
+    /** Igual, para un proyecto sin sitio: su portada es una casilla. */
+    tileCoverAlt: string;
     previous: string;
     next: string;
     links: string;
@@ -93,10 +120,12 @@ export interface Content {
     done: string;
     result: string;
     stack: string;
+    since: string;
   };
   services: {
     title: string;
-    cards: { title: string; body: string; example: string }[];
+    /** Se numeran solas: 01, 02... */
+    cards: { title: string; body: string }[];
     cta: string;
   };
   about: {

@@ -5,6 +5,8 @@ import { projectPath } from "../lib/routes";
 import { collectScripts, content, expect, hasThree, test } from "./site";
 
 const t = content.es;
+/** "01 / 05": el contador de la rueda, con el total de proyectos. */
+const total = String(projects.length).padStart(2, "0");
 
 /** Nombre del proyecto que la rueda muestra en el centro. */
 const activeName = (page: Page) =>
@@ -50,7 +52,7 @@ test.describe("3. Rueda (escritorio)", () => {
     await expect(page.locator(".wheel-stage")).toBeVisible();
     await expect(page.locator(".lab-grid")).toBeHidden();
     expect(hasThree(await scripts())).toBe(true);
-    await expect(page.locator(".wheel-stage")).toContainText("01 / 04");
+    await expect(page.locator(".wheel-stage")).toContainText(`01 / ${total}`);
   });
 
   test("gira con el scroll", async ({ page }) => {
@@ -108,7 +110,7 @@ test.describe("3. Rueda (escritorio)", () => {
       }
       // Deja que la rueda termine de asentarse antes de entrar al proyecto.
       await expect(page.locator(".wheel-stage")).toContainText(
-        `${String(index + 1).padStart(2, "0")} / 04`,
+        `${String(index + 1).padStart(2, "0")} / ${total}`,
       );
 
       await clickAt(

@@ -2,9 +2,9 @@ import type { Content } from "./types";
 
 export const en: Content = {
   meta: {
-    title: "Sanori Labs — Sebastián Noriega | Products & websites",
+    title: "Sanori Labs · Software, web & AI | Monterrey",
     description:
-      "Sanori Labs is Sebastián Noriega's studio: I build my own businesses, like Casora and Nola, and websites for companies in Mexico.",
+      "Sebastián Noriega's studio in Monterrey: websites, custom software and apps, automations and applied AI for businesses, plus my own products.",
     siteName: "Sanori Labs",
   },
 
@@ -22,15 +22,16 @@ export const en: Content = {
     label: "Sn 00 · SANORI LABS · MONTERREY, MX",
     title: "Build. Test. Ship.",
     subtitle:
-      "I'm Sebastián Noriega. At Sanori Labs I build my own businesses and websites for companies in Mexico. Every project is an experiment with a real status.",
+      "A one-person studio in Monterrey. I build websites, custom software, automations and AI for businesses, and launch my own products.",
     primaryCta: "See projects",
     secondaryCta: "Get in touch",
-    stats: ["2 own businesses", "2 client websites", "León & Monterrey"],
+    stats: ["2 own businesses", "3 client projects", "León & Monterrey"],
   },
 
   status: {
     production: "in production",
     validating: "validating",
+    development: "in development",
     delivered: "delivered",
     preparing: "in preparation",
   },
@@ -42,6 +43,7 @@ export const en: Content = {
     viewAsGrid: "View as grid",
     viewAsWheel: "View as wheel",
     coverAlt: "{name} website on desktop and mobile",
+    tileCoverAlt: "Tile with the initials of {name}",
     previous: "Previous",
     next: "Next",
     links: "Links",
@@ -53,7 +55,7 @@ export const en: Content = {
       "My own businesses. Each one carries its number and its current status.",
     casesTitle: "Case studies",
     casesIntro:
-      "Websites for companies: what they needed, what I did and how it turned out.",
+      "Projects for companies: what they needed, what I did and how it turned out.",
   },
 
   projects: {
@@ -128,6 +130,20 @@ export const en: Content = {
       result: "Published one week after payment and open to Google.",
       stack: "WordPress",
     },
+    "cerro-gordo": {
+      kind: "Parking",
+      summary:
+        "Mobile app to pay for parking at shopping centers in central Mexico.",
+      blocks: [
+        {
+          label: "How it works",
+          text: "Drivers pay their ticket in the app, and the exit connects to the gates and payment terminals.",
+        },
+      ],
+      since: "December 2026",
+      result: "Full case study after validation.",
+      stack: "React Native (Expo) and Node.js",
+    },
   },
 
   caseLabels: {
@@ -136,23 +152,30 @@ export const en: Content = {
     done: "What I did",
     result: "Result",
     stack: "Stack",
+    since: "Since",
   },
 
   services: {
-    title: "Does your business need a website?",
+    title: "Services",
     cards: [
       {
-        title: "New site",
-        body: "Design, development, domain, mobile-friendly, WhatsApp and publishing.",
-        example: "Example: P&L Grupo Comercial, in 4 to 6 business days.",
+        title: "Websites",
+        body: "Fast, clear and built to get you contacted. Domain, WhatsApp and Google ready.",
       },
       {
-        title: "Update",
-        body: "Copy, photos, contact details and Google visibility on your current site.",
-        example: "Example: Permil, in one week.",
+        title: "Custom software and apps",
+        body: "Internal systems, iOS and Android apps, and dashboards to run your business.",
+      },
+      {
+        title: "Automations",
+        body: "I connect your tools to remove repetitive work: quotes, reports, alerts and data entry.",
+      },
+      {
+        title: "Applied AI",
+        body: "AI assistants and workflows that answer, sort and summarize, connected to your data.",
       },
     ],
-    cta: "Get a quote for your site",
+    cta: "Get a quote for your project",
   },
 
   about: {
@@ -185,13 +208,13 @@ export const en: Content = {
       { label: "studies", value: "ITC, Tec de Monterrey" },
       { label: "languages", value: "Spanish, English" },
       { label: "countries visited", value: "50+", stat: true },
-      { label: "active projects", value: "2", stat: true },
-      { label: "sites delivered", value: "2", stat: true },
+      { label: "active projects", value: "3", stat: true },
+      { label: "projects delivered", value: "2", stat: true },
     ],
   },
 
   contact: {
-    title: "Have an idea or a business that needs a website? Write to me.",
+    title: "Have an idea or a business that needs software, web or AI? Write to me.",
     email: "Email",
   },
 

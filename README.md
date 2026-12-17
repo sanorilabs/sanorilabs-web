@@ -1,6 +1,6 @@
 # Sanori Labs · sanorilabs.com
 
-Portfolio site for **Sanori Labs**, the studio name I sign my projects with: my own products ([Casora](https://casoramx.com), [Nola](https://www.nolamx.com)) and websites built for local businesses in Mexico. Bilingual: Spanish at `/`, English at `/en`.
+Site for **Sanori Labs**, my one-person studio in Monterrey: websites, custom software and apps, automations and applied AI for businesses, plus my own products ([Casora](https://casoramx.com), [Nola](https://www.nolamx.com)). Bilingual: Spanish at `/`, English at `/en`.
 
 **Live:** [sanorilabs.com](https://sanorilabs.com)
 
@@ -74,7 +74,7 @@ Reproduce with `npm run lighthouse` (reports are written to `lighthouse-reports/
 | Animation durations and easings | `lib/motion.ts` |
 | Brand colors | `app/globals.css` |
 
-In `content/links.ts`, an empty string (`""`) hides that link. While there is no WhatsApp number set, the "Get a quote" button opens email instead. `node scripts/generate-covers.mjs` regenerates the placeholder covers.
+In `content/links.ts`, an empty string (`""`) hides that link. While there is no WhatsApp number set, the "Get a quote" button opens email instead. `node scripts/generate-covers.mjs` regenerates the project covers (`--only=<slug>` for one project); a project with no site yet gets a tile with its initials as cover and logo.
 
 ## Notes
 

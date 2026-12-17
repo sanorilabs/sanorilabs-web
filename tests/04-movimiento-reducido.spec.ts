@@ -1,4 +1,5 @@
 import { projects } from "../content/projects";
+import { isOngoingCase } from "../content/types";
 import { projectPath } from "../lib/routes";
 import {
   collectScripts,
@@ -37,12 +38,17 @@ test.describe("4. Movimiento reducido", () => {
     await expect(page.locator(".reveal-line")).toHaveCount(0);
   });
 
-  for (const project of projects.filter((item) => item.type === "cli")) {
+  // Solo los casos terminados tienen "Qué hice" (press check).
+  for (const project of projects) {
+    if (project.type !== "cli") continue;
+    const text = content.es.cases[project.slug];
+    if (isOngoingCase(text)) continue;
+    const steps = text.steps;
+
     test(`el press check de ${project.name} aparece ya palomeado`, async ({
       page,
     }) => {
       await page.goto(projectPath("es", project.slug));
-      const steps = content.es.cases[project.slug].steps;
       const items = page.locator(".press-check li");
       await expect(items).toHaveCount(steps.length);
 

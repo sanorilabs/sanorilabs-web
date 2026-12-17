@@ -10,7 +10,7 @@ import { SpecList } from "@/components/ui/SpecList";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { getContent } from "@/content";
 import { getNextProject, type ProjectMeta } from "@/content/projects";
-import type { Lang } from "@/content/types";
+import { isOngoingCase, type Lang } from "@/content/types";
 import {
   coverAlt,
   projectKind,
@@ -61,6 +61,8 @@ export function ProjectView({
   const kind = projectKind(lang, project);
   const next = getNextProject(project.slug);
 
+  const caseText = project.type === "cli" ? t.cases[project.slug] : null;
+
   let body: ReactNode = null;
   let aside: ReactNode;
 
@@ -95,8 +97,32 @@ export function ProjectView({
         ]}
       />
     );
+  } else if (isOngoingCase(caseText!)) {
+    // Proyecto de cliente en curso: cómo funciona, y cuándo estará el caso.
+    const text = caseText;
+    body = (
+      <>
+        {text.blocks.map((block) => (
+          <TextBlock key={block.label} label={block.label}>
+            <p>{block.text}</p>
+          </TextBlock>
+        ))}
+        <TextBlock label={t.caseLabels.result}>
+          <p>{text.result}</p>
+        </TextBlock>
+      </>
+    );
+    aside = (
+      <SpecList
+        layout="stacked"
+        items={[
+          { label: t.caseLabels.since, value: text.since },
+          { label: t.caseLabels.stack, value: text.stack },
+        ]}
+      />
+    );
   } else {
-    const text = t.cases[project.slug];
+    const text = caseText!;
     body = (
       <>
         <TextBlock label={t.caseLabels.client}>

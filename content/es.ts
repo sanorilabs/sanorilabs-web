@@ -2,9 +2,9 @@ import type { Content } from "./types";
 
 export const es: Content = {
   meta: {
-    title: "Sanori Labs — Sebastián Noriega | Productos y sitios web",
+    title: "Sanori Labs · Software, web e IA | Monterrey",
     description:
-      "Sanori Labs es el estudio de Sebastián Noriega: construyo negocios propios como Casora y Nola, y sitios web para empresas en México.",
+      "Estudio de Sebastián Noriega en Monterrey: sitios web, software y apps a la medida, automatizaciones e IA aplicada para negocios, y productos propios.",
     siteName: "Sanori Labs",
   },
 
@@ -22,15 +22,16 @@ export const es: Content = {
     label: "Sn 00 · SANORI LABS · MONTERREY, MX",
     title: "Construir, probar, lanzar.",
     subtitle:
-      "Soy Sebastián Noriega. En Sanori Labs construyo mis propios negocios y hago sitios web para empresas en México. Cada proyecto es un experimento con estado real.",
+      "Estudio de una persona en Monterrey. Construyo sitios web, software a la medida, automatizaciones e IA para negocios, y lanzo productos propios.",
     primaryCta: "Ver proyectos",
     secondaryCta: "Escríbeme",
-    stats: ["2 negocios propios", "2 sitios para clientes", "León y Monterrey"],
+    stats: ["2 negocios propios", "3 proyectos para clientes", "León y Monterrey"],
   },
 
   status: {
     production: "en producción",
     validating: "en validación",
+    development: "en desarrollo",
     delivered: "entregado",
     preparing: "en preparación",
   },
@@ -42,6 +43,7 @@ export const es: Content = {
     viewAsGrid: "Ver como grilla",
     viewAsWheel: "Ver como rueda",
     coverAlt: "Sitio de {name} en escritorio y celular",
+    tileCoverAlt: "Casilla con las iniciales de {name}",
     previous: "Anterior",
     next: "Siguiente",
     links: "Enlaces",
@@ -53,7 +55,7 @@ export const es: Content = {
       "Negocios propios. Cada uno lleva su número y su estado actual.",
     casesTitle: "Casos de estudio",
     casesIntro:
-      "Sitios web para empresas: qué necesitaban, qué hice y cómo quedó.",
+      "Proyectos para empresas: qué necesitaban, qué hice y cómo quedó.",
   },
 
   projects: {
@@ -124,6 +126,20 @@ export const es: Content = {
       result: "Publicado una semana después del pago y abierto a Google.",
       stack: "WordPress",
     },
+    "cerro-gordo": {
+      kind: "Estacionamientos",
+      summary:
+        "App para pagar el estacionamiento desde el celular en plazas comerciales del Bajío.",
+      blocks: [
+        {
+          label: "Cómo funciona",
+          text: "El cliente paga su boleto en la app y la salida queda conectada a las plumas y a terminales de pago.",
+        },
+      ],
+      since: "diciembre de 2026",
+      result: "Caso completo cuando termine la validación.",
+      stack: "React Native (Expo) y Node.js",
+    },
   },
 
   caseLabels: {
@@ -132,23 +148,30 @@ export const es: Content = {
     done: "Qué hice",
     result: "Resultado",
     stack: "Stack",
+    since: "Desde",
   },
 
   services: {
-    title: "¿Tu negocio necesita sitio web?",
+    title: "Servicios",
     cards: [
       {
-        title: "Sitio nuevo",
-        body: "Diseño, desarrollo, dominio, adaptado a celular, WhatsApp y publicación.",
-        example: "Ejemplo: P&L Grupo Comercial, en 4 a 6 días hábiles.",
+        title: "Sitios web",
+        body: "Rápidos, claros y hechos para que te contacten. Dominio, WhatsApp y Google listos.",
       },
       {
-        title: "Actualización",
-        body: "Textos, fotos, datos de contacto y visibilidad en Google sobre tu sitio actual.",
-        example: "Ejemplo: Permil, en una semana.",
+        title: "Software y apps a la medida",
+        body: "Sistemas internos, apps para iOS y Android y paneles para operar tu negocio.",
+      },
+      {
+        title: "Automatizaciones",
+        body: "Conecto tus herramientas para quitar trabajo repetitivo: cotizaciones, reportes, avisos y captura de datos.",
+      },
+      {
+        title: "IA aplicada",
+        body: "Asistentes y flujos con IA que responden, clasifican y resumen, conectados a tus datos.",
       },
     ],
-    cta: "Cotiza tu sitio",
+    cta: "Cotiza tu proyecto",
   },
 
   about: {
@@ -181,13 +204,13 @@ export const es: Content = {
       { label: "estudios", value: "ITC, Tec de Monterrey" },
       { label: "idiomas", value: "español, inglés" },
       { label: "países visitados", value: "50+", stat: true },
-      { label: "proyectos activos", value: "2", stat: true },
-      { label: "sitios entregados", value: "2", stat: true },
+      { label: "proyectos activos", value: "3", stat: true },
+      { label: "proyectos entregados", value: "2", stat: true },
     ],
   },
 
   contact: {
-    title: "¿Tienes una idea o un negocio que necesita sitio web? Escríbeme.",
+    title: "¿Tienes una idea o un negocio que necesita software, web o IA? Escríbeme.",
     email: "Correo",
   },
 

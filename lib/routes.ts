@@ -5,7 +5,12 @@ interface LangRoutes {
   about: string;
   journal: string;
   projectBase: string;
-  anchors: { projects: string; cases: string; contact: string };
+  anchors: {
+    projects: string;
+    cases: string;
+    services: string;
+    contact: string;
+  };
 }
 
 export const routes: Record<Lang, LangRoutes> = {
@@ -14,14 +19,24 @@ export const routes: Record<Lang, LangRoutes> = {
     about: "/sobre-mi",
     journal: "/bitacora",
     projectBase: "/proyectos",
-    anchors: { projects: "proyectos", cases: "casos", contact: "contacto" },
+    anchors: {
+      projects: "proyectos",
+      cases: "casos",
+      services: "servicios",
+      contact: "contacto",
+    },
   },
   en: {
     home: "/en",
     about: "/en/about",
     journal: "/en/journal",
     projectBase: "/en/projects",
-    anchors: { projects: "projects", cases: "case-studies", contact: "contact" },
+    anchors: {
+      projects: "projects",
+      cases: "case-studies",
+      services: "services",
+      contact: "contact",
+    },
   },
 };
 

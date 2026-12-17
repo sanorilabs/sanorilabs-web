@@ -1,6 +1,6 @@
 import { getContent } from "@/content";
-import type { ProjectMeta } from "@/content/projects";
-import type { Lang } from "@/content/types";
+import { hasSite, type ProjectMeta } from "@/content/projects";
+import { isOngoingCase, type Lang } from "@/content/types";
 
 /** Props de la casilla: número para proyectos propios, código para clientes. */
 export function tileProps(project: ProjectMeta) {
@@ -35,12 +35,15 @@ export function projectDescription(lang: Lang, project: ProjectMeta): string {
   const t = getContent(lang);
   if (project.type === "exp") return t.projects[project.slug].lead;
   const text = t.cases[project.slug];
+  if (isOngoingCase(text)) return text.summary;
   return text.summary ?? text.client;
 }
 
 /** Texto alternativo de la portada de un proyecto. */
 export function coverAlt(lang: Lang, project: ProjectMeta): string {
-  return getContent(lang).ui.coverAlt.replace("{name}", project.name);
+  const ui = getContent(lang).ui;
+  const template = hasSite(project) ? ui.coverAlt : ui.tileCoverAlt;
+  return template.replace("{name}", project.name);
 }
 
 /**

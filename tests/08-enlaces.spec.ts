@@ -13,6 +13,8 @@ const EXTERNAL: Record<string, string[]> = {
   nola: ["https://www.nolamx.com/"],
   "pl-grupo-comercial": ["https://plgrupocomercial.com.mx"],
   permil: ["https://permil.com.mx"],
+  // Todavía sin sitio publicado: su página no enlaza fuera.
+  "cerro-gordo": [],
 };
 const EMAIL = "mailto:sanorilabs@gmail.com";
 

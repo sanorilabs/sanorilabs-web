@@ -12,7 +12,7 @@ export const links = {
   github: "https://github.com/sebonorai",
 };
 
-/** A dónde lleva "Cotiza tu sitio": WhatsApp si hay número; si no, correo. */
+/** A dónde lleva "Cotiza tu proyecto": WhatsApp si hay número; si no, correo. */
 export function quoteHref(): string {
   return links.whatsapp
     ? `https://wa.me/${links.whatsapp}`

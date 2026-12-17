@@ -1,10 +1,14 @@
-import { projects } from "../content/projects";
+import { hasSite, projects, type ProjectMeta } from "../content/projects";
 import type { Lang } from "../content/types";
 import { projectPath, routes } from "../lib/routes";
 import { absolute, content, expect, test } from "./site";
 
-const altFor = (lang: Lang, name: string) =>
-  content[lang].ui.coverAlt.replace("{name}", name);
+/** Con sitio: capturas del sitio. Sin sitio: su casilla. */
+const altFor = (lang: Lang, project: ProjectMeta) =>
+  (hasSite(project)
+    ? content[lang].ui.coverAlt
+    : content[lang].ui.tileCoverAlt
+  ).replace("{name}", project.name);
 
 // 11. Portadas: reales, con texto alternativo, y una imagen OG por proyecto.
 test.describe("11. Portadas", () => {
@@ -33,8 +37,12 @@ test.describe("11. Portadas", () => {
       const fan = page.locator(".hero-fan");
       await expect(fan).toBeVisible();
 
-      for (const project of projects) {
-        const image = fan.getByAltText(altFor(lang, project.name));
+      // El abanico lleva solo las portadas con capturas de un sitio real.
+      const withSite = projects.filter(hasSite);
+      expect(withSite).toHaveLength(4);
+      await expect(fan.locator(".hero-fan-card")).toHaveCount(withSite.length);
+      for (const project of withSite) {
+        const image = fan.getByAltText(altFor(lang, project));
         await expect(image).toBeVisible();
         await expect
           .poll(() => image.evaluate((node: HTMLImageElement) => node.naturalWidth))
@@ -57,7 +65,7 @@ test.describe("11. Portadas", () => {
       await page.goto(routes[lang].home);
       for (const project of projects) {
         await expect(
-          page.locator(".lab-grid").getByAltText(altFor(lang, project.name)),
+          page.locator(".lab-grid").getByAltText(altFor(lang, project)),
         ).toBeVisible();
       }
     });
@@ -67,7 +75,7 @@ test.describe("11. Portadas", () => {
         page,
       }) => {
         await page.goto(projectPath(lang, project.slug));
-        const alt = altFor(lang, project.name);
+        const alt = altFor(lang, project);
 
         const cover = page.locator("main").getByAltText(alt);
         await expect(cover).toBeVisible();

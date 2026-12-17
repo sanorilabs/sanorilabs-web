@@ -60,7 +60,7 @@ export function RootShell({
           {children}
         </main>
         <Footer lang={lang} />
-        <PersonJsonLd />
+        <PersonJsonLd lang={lang} />
       </body>
     </html>
   );
