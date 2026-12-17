@@ -27,6 +27,9 @@ export function HeroFan({ lang }: { lang: Lang }) {
             {
               "--i": index,
               zIndex: fanProjects.length - index,
+              // Mientras carga la portada se ve el color de su marca, no una
+              // tarjeta vacía. Es solo un fondo: la carga sigue siendo lazy.
+              backgroundColor: project.brand.color,
             } as CSSProperties
           }
         >

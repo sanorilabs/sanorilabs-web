@@ -112,6 +112,40 @@ test.describe("16. Abanico del hero", () => {
     }
   }
 
+  test("mientras cargan, las portadas muestran el color de su marca", async ({
+    page,
+  }) => {
+    // Las imágenes se quedan "cargando" hasta el final del test.
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route("**/_next/image?**", async (route) => {
+      await held;
+      await route.continue().catch(() => {});
+    });
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(routes.es.home, { waitUntil: "domcontentloaded" });
+    const cards = page.locator(".hero-fan-card");
+    const withSite = projects.filter(hasSite);
+    await expect(cards).toHaveCount(withSite.length);
+
+    for (const [index, project] of withSite.entries()) {
+      const card = cards.nth(index);
+      await expect(card).toBeVisible();
+      // La imagen sigue sin llegar...
+      expect(
+        await card.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth),
+      ).toBe(0);
+      // ...y la tarjeta ya tiene su tamaño y el color de la marca.
+      expect((await card.boundingBox())!.height).toBeGreaterThan(200);
+      const [r, g, b] = [1, 3, 5].map((i) =>
+        parseInt(project.brand.color.slice(i, i + 2), 16),
+      );
+      await expect(card).toHaveCSS("background-color", `rgb(${r}, ${g}, ${b})`);
+    }
+    release();
+  });
+
   test("el abanico no mueve el diseño al cargar (CLS 0)", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(routes.es.home);
