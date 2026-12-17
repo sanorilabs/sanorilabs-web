@@ -15,10 +15,11 @@ export function Hero({ lang }: { lang: Lang }) {
 
   return (
     <section className="container-site pt-14 md:pt-24">
-      {/* En escritorio: texto a la izquierda y las portadas en abanico a la
-          derecha. En celular el abanico no existe y todo queda como antes. */}
+      {/* En escritorio: texto a la izquierda (5 de 12 columnas) y las portadas
+          en abanico a la derecha (7 de 12, cerca del 57% del hero). En
+          celular el abanico no existe y todo queda como antes. */}
       <div className="lg:grid lg:grid-cols-12 lg:items-center lg:gap-10">
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-5">
           <p className="label text-muted">
             <Decode>{t.hero.label}</Decode>
           </p>
@@ -52,7 +53,7 @@ export function Hero({ lang }: { lang: Lang }) {
           </Reveal>
         </div>
 
-        <Reveal index={5} className="hidden lg:col-span-5 lg:block">
+        <Reveal index={5} className="hidden lg:col-span-7 lg:block">
           <HeroFan lang={lang} />
         </Reveal>
       </div>

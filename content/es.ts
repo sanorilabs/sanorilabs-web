@@ -224,6 +224,7 @@ export const es: Content = {
   profiles: {
     github: "GitHub de Sebastián Noriega",
     linkedin: "LinkedIn de Sebastián Noriega",
+    instagram: "Instagram de Sanori Labs",
   },
 
   footer: {

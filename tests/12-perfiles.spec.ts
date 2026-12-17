@@ -10,8 +10,8 @@ const GITHUB = "https://github.com/sebonorai";
 const LINKEDIN = "https://www.linkedin.com/in/sebastianoriegao";
 const INSTAGRAM = "https://www.instagram.com/sanorilabs/";
 
-// 12. Perfiles: GitHub y LinkedIn a la vista, y los tres en los datos
-// estructurados, en español y en inglés.
+// 12. Perfiles: GitHub, LinkedIn e Instagram a la vista, y los tres en los
+// datos estructurados, en español y en inglés.
 test.describe("12. Perfiles", () => {
   // Sin animaciones, para leer la página tal cual sale del servidor.
   test.use({ contextOptions: { reducedMotion: "reduce" } });
@@ -19,6 +19,7 @@ test.describe("12. Perfiles", () => {
   test("content/ tiene las URL exactas", () => {
     expect(links.github).toBe(GITHUB);
     expect(links.linkedin).toBe(LINKEDIN);
+    expect(links.instagram).toBe(INSTAGRAM);
     expect(person.sameAs).toEqual([GITHUB, LINKEDIN, INSTAGRAM]);
   });
 
@@ -31,7 +32,7 @@ test.describe("12. Perfiles", () => {
     ];
 
     for (const path of pages) {
-      test(`${path}: footer con GitHub y LinkedIn (icono, texto y aria-label)`, async ({
+      test(`${path}: footer con GitHub, LinkedIn e Instagram (icono, texto y aria-label)`, async ({
         page,
       }) => {
         await page.goto(path);
@@ -40,6 +41,7 @@ test.describe("12. Perfiles", () => {
         for (const [href, text, label] of [
           [GITHUB, "GitHub", t.profiles.github],
           [LINKEDIN, "LinkedIn", t.profiles.linkedin],
+          [INSTAGRAM, "Instagram", t.profiles.instagram],
         ]) {
           const link = footer.locator(`a[href="${href}"]`);
           await expect(link).toBeVisible();
@@ -84,7 +86,7 @@ test.describe("12. Perfiles", () => {
       });
     }
 
-    test(`${routes[lang].about}: botones GitHub y LinkedIn junto al contacto`, async ({
+    test(`${routes[lang].about}: botones GitHub, LinkedIn e Instagram junto al contacto`, async ({
       page,
     }) => {
       await page.goto(routes[lang].about);
@@ -93,6 +95,7 @@ test.describe("12. Perfiles", () => {
       for (const [href, name] of [
         [GITHUB, "GitHub"],
         [LINKEDIN, "LinkedIn"],
+        [INSTAGRAM, "Instagram"],
       ]) {
         const button = contact.getByRole("link", { name });
         await expect(button).toBeVisible();

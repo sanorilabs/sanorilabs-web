@@ -7,6 +7,10 @@ import { coverAlt } from "@/lib/projects";
 /** Solo las portadas con capturas reales: las de proyectos con sitio. */
 const fanProjects = projects.filter(hasSite);
 
+// Cada portada mide el 72% del abanico, que es 7 de 12 columnas: ~460px con
+// el contenido a su ancho máximo, ~41vw por debajo. En celular no se pinta.
+const SIZES = "(min-width: 1184px) 460px, (min-width: 1024px) 41vw, 1px";
+
 /**
  * Las portadas apiladas en abanico, a la derecha del hero. Al pasar
  * el ratón se separan un poco (CSS en globals.css, .hero-fan). Solo existe
@@ -34,7 +38,7 @@ export function HeroFan({ lang }: { lang: Lang }) {
             // Fuera de escritorio el abanico no se pinta: con carga diferida
             // el navegador ni siquiera pide estas imágenes.
             loading="lazy"
-            sizes="(min-width: 1024px) 340px, 1px"
+            sizes={SIZES}
           />
         </div>
       ))}

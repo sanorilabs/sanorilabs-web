@@ -155,6 +155,7 @@ export interface Content {
   profiles: {
     github: string;
     linkedin: string;
+    instagram: string;
   };
   footer: {
     tagline: string;

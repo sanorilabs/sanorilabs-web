@@ -14,6 +14,6 @@ export const person = {
   sameAs: [
     links.github,
     links.linkedin,
-    "https://www.instagram.com/sanorilabs/",
+    links.instagram,
   ],
 };

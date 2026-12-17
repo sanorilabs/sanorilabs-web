@@ -56,7 +56,14 @@ export function RootShell({
           {t.nav.skip}
         </a>
         <Nav lang={lang} />
-        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+        {/* overflow-x-clip: lo que se abre de más (el abanico del hero al
+            pasar el ratón en pantallas angostas) no crea scroll horizontal.
+            "clip" no es un contenedor de scroll: la rueda sigue pegajosa. */}
+        <main
+          id="main"
+          tabIndex={-1}
+          className="flex-1 overflow-x-clip focus:outline-none"
+        >
           {children}
         </main>
         <Footer lang={lang} />
