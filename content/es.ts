@@ -174,6 +174,13 @@ export const es: Content = {
     cta: "Cotiza tu proyecto",
   },
 
+  quote: {
+    options: ["Sitio web", "Software o app", "Automatización", "IA", "Otro"],
+    message:
+      "Hola Sebastián, vengo de sanorilabs.com. Quiero cotizar: {option}.",
+    email: "O escríbeme por correo:",
+  },
+
   about: {
     title: "Sobre mí",
     paragraphs: [

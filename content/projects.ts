@@ -143,9 +143,10 @@ export const projects: ProjectMeta[] = [
     name: "Cerro Gordo",
     status: "development",
     brand: {
-      // Provisional: todavía no tiene marca. Cobalto de Sanori Labs hasta
-      // que tenga su propio color; el "logo" es una casilla con "CG".
-      color: "#1F3DFF",
+      // Todavía no tiene marca: verde oscuro de pase de estacionamiento
+      // (distinto del verde de estado #1E8A4C; papel encima da 7:1). El
+      // "logo" es una casilla con "CG".
+      color: "#0F5C45",
       logo: "/projects/logos/cerro-gordo.png",
       logoRatio: 1,
     },

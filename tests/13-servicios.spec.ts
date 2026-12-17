@@ -1,4 +1,3 @@
-import { quoteHref } from "../content/links";
 import type { Lang } from "../content/types";
 import { routes } from "../lib/routes";
 import { content, expect, siteRoutes, test } from "./site";
@@ -92,9 +91,10 @@ test.describe("13. Servicios", () => {
         await expect(item).toContainText(service.body);
       }
 
-      const cta = section.getByRole("link", { name: CTA[lang] });
-      await expect(cta).toBeVisible();
-      await expect(cta).toHaveAttribute("href", quoteHref());
+      // "Cotiza tu proyecto" encabeza las opciones (ver 15-cotizar).
+      await expect(
+        section.getByRole("heading", { level: 3, name: CTA[lang] }),
+      ).toBeVisible();
     });
 
     test(`título, descripción y hero con el posicionamiento nuevo (${lang})`, async ({

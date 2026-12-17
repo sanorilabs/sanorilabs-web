@@ -178,6 +178,13 @@ export const en: Content = {
     cta: "Get a quote for your project",
   },
 
+  quote: {
+    options: ["Website", "Software or app", "Automation", "AI", "Other"],
+    message:
+      "Hi Sebastián, I found you on sanorilabs.com. I'd like a quote for: {option}.",
+    email: "Or email me:",
+  },
+
   about: {
     title: "About",
     paragraphs: [

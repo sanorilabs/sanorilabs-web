@@ -5,18 +5,21 @@
 export const links = {
   email: "sanorilabs@gmail.com",
   /** Solo dígitos, con lada de país. Ejemplo: "528112345678". */
-  whatsapp: "",
+  whatsapp: "524775220016",
   /** URL completa. Ejemplo: "https://instagram.com/usuario". */
   instagram: "",
   linkedin: "https://www.linkedin.com/in/sebastianoriegao",
   github: "https://github.com/sebonorai",
 };
 
-/** A dónde lleva "Cotiza tu proyecto": WhatsApp si hay número; si no, correo. */
-export function quoteHref(): string {
+/**
+ * A dónde lleva cada opción de "Cotiza tu proyecto": WhatsApp con el mensaje
+ * ya escrito si hay número; si no, correo con ese mensaje como asunto.
+ */
+export function quoteHref(message: string): string {
   return links.whatsapp
-    ? `https://wa.me/${links.whatsapp}`
-    : `mailto:${links.email}`;
+    ? `https://wa.me/${links.whatsapp}?text=${encodeURIComponent(message)}`
+    : `mailto:${links.email}?subject=${encodeURIComponent(message)}`;
 }
 
 export type ProfileId = "github" | "linkedin";

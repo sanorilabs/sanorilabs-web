@@ -128,6 +128,14 @@ export interface Content {
     cards: { title: string; body: string }[];
     cta: string;
   };
+  /** Opciones de "Cotiza tu proyecto" (services.cta). */
+  quote: {
+    options: string[];
+    /** Mensaje ya escrito en WhatsApp. {option} es la opción elegida. */
+    message: string;
+    /** Texto antes del correo, la opción secundaria. */
+    email: string;
+  };
   about: {
     title: string;
     paragraphs: Rich[];

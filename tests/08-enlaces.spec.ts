@@ -1,4 +1,4 @@
-import { links, quoteHref } from "../content/links";
+import { links } from "../content/links";
 import { projects } from "../content/projects";
 import { projectPath, routes } from "../lib/routes";
 import { expect, siteRoutes, test } from "./site";
@@ -17,6 +17,7 @@ const EXTERNAL: Record<string, string[]> = {
   "cerro-gordo": [],
 };
 const EMAIL = "mailto:sanorilabs@gmail.com";
+const WHATSAPP = "https://wa.me/524775220016";
 
 // 8. Enlaces: los internos responden y los externos tienen la URL exacta.
 test.describe("8. Enlaces", () => {
@@ -97,12 +98,16 @@ test.describe("8. Enlaces", () => {
         EMAIL,
       );
 
-      // Sin número de WhatsApp en content/links.ts, "cotiza" va al correo.
-      expect(quoteHref()).toBe(EMAIL);
+      // Con número de WhatsApp, "cotiza" abre WhatsApp (una opción por tipo
+      // de proyecto) y el correo queda como segunda vía.
+      expect(`https://wa.me/${links.whatsapp}`).toBe(WHATSAPP);
       await page.goto(routes[lang].home);
-      await expect(
-        page.locator('main a[href^="mailto:"], main a[href*="wa.me"]'),
-      ).toHaveAttribute("href", quoteHref());
+      const quote = page.locator("main .quote");
+      await expect(quote.locator(`a[href^="${WHATSAPP}?text="]`)).toHaveCount(5);
+      await expect(quote.locator('a[href^="mailto:"]')).toHaveAttribute(
+        "href",
+        EMAIL,
+      );
     });
   }
 });

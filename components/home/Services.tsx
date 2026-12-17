@@ -2,14 +2,19 @@ import { Reveal } from "@/components/motion/Reveal";
 import { RevealLines } from "@/components/motion/RevealLines";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { getContent } from "@/content";
-import { quoteHref } from "@/content/links";
+import { links, quoteHref } from "@/content/links";
 import type { Lang } from "@/content/types";
 import { routes } from "@/lib/routes";
 
-/** Servicios: bloques numerados (01, 02...) en la retícula de 1px. */
+/**
+ * Servicios: bloques numerados (01, 02...) en la retícula de 1px y, debajo,
+ * "Cotiza tu proyecto": una opción por tipo de proyecto, cada una abre
+ * WhatsApp con el mensaje ya escrito. El correo queda como segunda vía.
+ */
 export function Services({ lang }: { lang: Lang }) {
   const t = getContent(lang);
   const id = routes[lang].anchors.services;
+  const quoteId = `${id}-cotiza`;
 
   return (
     <section
@@ -37,8 +42,32 @@ export function Services({ lang }: { lang: Lang }) {
         ))}
       </ol>
 
-      <div className="mt-8">
-        <ButtonLink href={quoteHref()}>{t.services.cta}</ButtonLink>
+      <div className="quote mt-10">
+        <h3 id={quoteId} className="label font-medium text-cobalt">
+          {t.services.cta}
+        </h3>
+        <ul aria-labelledby={quoteId} className="mt-4 flex flex-wrap gap-3">
+          {t.quote.options.map((option) => (
+            <li key={option}>
+              <ButtonLink
+                href={quoteHref(t.quote.message.replace("{option}", option))}
+                variant="secondary"
+              >
+                {option}
+                <span aria-hidden="true">&nbsp;↗</span>
+              </ButtonLink>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-muted">
+          {t.quote.email}{" "}
+          <a
+            href={`mailto:${links.email}`}
+            className="font-mono text-ink underline decoration-grid underline-offset-4 hover:text-cobalt hover:decoration-cobalt"
+          >
+            {links.email}
+          </a>
+        </p>
       </div>
     </section>
   );
