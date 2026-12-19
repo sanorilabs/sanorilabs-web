@@ -204,7 +204,7 @@ export const en: Content = {
         "Every project starts as an experiment: I launch it, see what happens and decide whether it grows.",
       ],
       [
-        "I've traveled to more than 50 countries. Seeing how the same problems get solved in such different places left me with a habit: looking for what already works abroad and asking how it would work in Mexico.",
+        "I've traveled to more than 33 countries. Seeing how the same problems get solved in such different places left me with a habit: looking for what already works abroad and asking how it would work in Mexico.",
       ],
     ],
     panelLabel: "Data sheet",
@@ -214,7 +214,7 @@ export const en: Content = {
       { label: "local time", value: "UTC−6", live: "time" },
       { label: "studies", value: "ITC, Tec de Monterrey" },
       { label: "languages", value: "Spanish, English" },
-      { label: "countries visited", value: "50+", stat: true },
+      { label: "countries visited", value: "33+", stat: true },
       { label: "active projects", value: "3", stat: true },
       { label: "projects delivered", value: "2", stat: true },
     ],
